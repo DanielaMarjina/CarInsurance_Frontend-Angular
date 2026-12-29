@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CarService } from './services/car.service';
 import { Car } from './models/car';
 
@@ -13,7 +13,10 @@ export class Cars implements OnInit {
   loading = false;
   errorMessage = '';
 
-  constructor(private service: CarService) {}
+  constructor(
+    private service: CarService,
+    private cdr: ChangeDetectorRef,
+  ) {}
   ngOnInit(): void {
     this.loadCars();
   }
@@ -26,11 +29,13 @@ export class Cars implements OnInit {
       next: (response) => {
         this.cars = response.content;
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: (error) => {
         this.errorMessage = 'Could not load cars. Please try again.';
         console.error('Failed to load cars: ', error);
         this.loading = false;
+        this.cdr.markForCheck();
       },
     });
   }
