@@ -1,0 +1,63 @@
+<div class="cars-page">
+    <div class="page-header">
+        <div>
+            <h1>Cars</h1>
+            <p>Manage registered vehicles in the system.</p>
+        </div>
+
+        <div class="cars-count">
+            <span>Total cars</span>
+            <strong>{{ cars.length }}</strong>
+        </div>
+    </div>
+
+    @if (loading) {
+    <div class="message">
+        Loading cars...
+    </div>
+    } @else if (errorMessage) {
+    <div class="message error">
+        {{ errorMessage }}
+    </div>
+    } @else if (cars.length === 0) {
+    <div class="message">
+        No cars found.
+    </div>
+    } @else {
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Vehicle</th>
+                    <th>VIN</th>
+                    <th>Year</th>
+                    <th>Category</th>
+                    <th>Engine (cc)</th>
+                    <th>Power (HP)</th>
+                    <th>Owner</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (car of cars; track car.id) {
+                <tr>
+                    <td>
+                        <strong>{{ car.make }} {{ car.model }}</strong>
+                    </td>
+                    <td>{{ car.vin }}</td>
+                    <td>{{ car.yearOfManufacture }}</td>
+                    <td>
+                        <span class="category">{{ car.category }}</span>
+                    </td>
+                    <td>{{ car.cc }}</td>
+                    <td>{{ car.power }}</td>
+                    <td>
+                        {{ car.owner.firstName }} {{ car.owner.lastName }}
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>
